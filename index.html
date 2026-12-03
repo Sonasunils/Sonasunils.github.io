@@ -1,171 +1,1312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio - Sona</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0e1a" />
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <!-- SEO -->
+  <title>Sona S S — Python Developer | Machine Learning &amp; Deep Learning | Data Science</title>
+  <meta name="description" content="Portfolio of Sona S S — Python Developer, Machine Learning & Deep Learning practitioner, and Data Science professional. Featured projects in regression, classification, CNN, RNN, and exploratory data analysis." />
+  <meta name="keywords" content="Sona S S, Python Developer, Machine Learning, Deep Learning, Data Science, Flask, scikit-learn, TensorFlow, Keras, Data Analysis, EDA, CNN, RNN, Trivandrum" />
+  <meta name="author" content="Sona S S" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sona S S — Python Developer | Machine Learning &amp; Deep Learning" />
+  <meta property="og:description" content="Python Developer, Machine Learning & Deep Learning practitioner, and Data Science professional. Explore my projects in ML, DL and data analysis." />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Favicon (inline SVG monogram) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e1a'/%3E%3Ctext x='32' y='44' font-family='Poppins,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%238b5cf6'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       THEME TOKENS
+       ============================================================ */
+    :root {
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --grad: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #06b6d4 100%);
+      --grad-soft: linear-gradient(135deg, rgba(139,92,246,.18), rgba(6,182,212,.18));
+      --shadow-glow: 0 0 0 1px rgba(139,92,246,.25), 0 18px 50px -12px rgba(59,130,246,.35);
+    }
+    html[data-theme="dark"] {
+      --bg: #0a0e1a;
+      --bg-2: #070b15;
+      --surface: #111726;
+      --surface-2: #161d2e;
+      --border: #232c42;
+      --text: #e6ebf5;
+      --muted: #93a0bd;
+      --muted-2: #6b7794;
+      --nav-bg: rgba(10,14,26,.78);
+      --code-bg: #0b1120;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f7fd;
+      --bg-2: #eef2fa;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --border: #e2e8f2;
+      --text: #0f172a;
+      --muted: #475569;
+      --muted-2: #64748b;
+      --nav-bg: rgba(244,247,253,.82);
+      --code-bg: #0b1120;
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background .35s ease, color .35s ease;
+    }
+    body.no-scroll { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    ::selection { background: rgba(139,92,246,.35); color: var(--text); }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    section { padding: clamp(64px, 9vw, 120px) 0; position: relative; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto clamp(36px,5vw,60px); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--cyan); opacity: .6; }
+    .section-title {
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: clamp(28px, 4.5vw, 44px); line-height: 1.15; letter-spacing: -.01em;
+    }
+    .section-title .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .section-sub { color: var(--muted); margin-top: 14px; font-size: clamp(15px,2vw,17px); }
+
+    /* ============================================================
+       NAV
+       ============================================================ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent; transition: border-color .3s, background .3s;
+    }
+    .nav.scrolled { border-bottom-color: var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; }
+    .brand .logo {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      background: var(--grad); color: #fff; font-weight: 800; font-size: 18px;
+      box-shadow: 0 6px 18px -6px rgba(139,92,246,.6);
+    }
+    .brand .dot { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 500; color: var(--muted);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: ''; display: block; height: 2px; width: 18px; margin: 4px auto 0; border-radius: 2px; background: var(--grad);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .icon-btn svg { width: 19px; height: 19px; }
+    .menu-toggle { display: none; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 22px; border-radius: 11px; font-weight: 600; font-size: 15px;
+      transition: transform .2s, box-shadow .2s, background .2s, border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px -10px rgba(99,102,241,.7); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -10px rgba(99,102,241,.85); }
+    .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { transform: translateY(-3px); border-color: var(--purple); color: var(--text); }
+    .btn-ghost { color: var(--muted); }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; border-radius: 9px; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero { padding-top: clamp(120px,16vw,180px); padding-bottom: clamp(60px,9vw,100px); position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .5; }
+    .blob.b1 { width: 460px; height: 460px; background: rgba(139,92,246,.4); top: -120px; left: -80px; }
+    .blob.b2 { width: 420px; height: 420px; background: rgba(6,182,212,.32); top: 40px; right: -100px; }
+    .blob.b3 { width: 360px; height: 360px; background: rgba(59,130,246,.28); bottom: -120px; left: 35%; }
+    .grid-overlay {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 75%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px,5vw,64px); align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 100px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 13px; color: var(--muted); margin-bottom: 22px;
+    }
+    .hero-badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 2.2s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.55);} 70%{box-shadow:0 0 0 9px rgba(34,197,94,0);} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+    .hero h1 {
+      font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(38px,7vw,72px);
+      line-height: 1.05; letter-spacing: -.02em; margin-bottom: 18px;
+    }
+    .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace; font-size: clamp(15px,2.4vw,19px);
+      color: var(--cyan); margin-bottom: 22px; font-weight: 500;
+    }
+    .hero-role .sep { color: var(--muted-2); margin: 0 8px; }
+    .hero-intro { color: var(--muted); font-size: clamp(15.5px,2.2vw,18px); max-width: 520px; margin-bottom: 32px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .hero-social { display: flex; align-items: center; gap: 14px; }
+    .hero-social .icon-btn { width: 44px; height: 44px; }
+    .hero-social .icon-btn svg { width: 21px; height: 21px; }
+    .hero-social .sep-text { color: var(--muted-2); font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+
+    /* Code editor mockup */
+    .editor {
+      background: var(--code-bg); border-radius: 16px; border: 1px solid #1f2937; overflow: hidden;
+      box-shadow: var(--shadow-glow); font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7;
+    }
+    .editor-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #0d1424; border-bottom: 1px solid #1f2937; }
+    .editor-bar .dots { display: flex; gap: 7px; }
+    .editor-bar .dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .editor-bar .dots .r { background: #ff5f57; } .editor-bar .dots .y { background: #febc2e; } .editor-bar .dots .g { background: #28c840; }
+    .editor-bar .file { margin-left: 10px; color: #6b7794; font-size: 12px; }
+    .editor-body { padding: 18px 20px; overflow-x: auto; color: #c8d3f5; }
+    .editor-body .ln { display: block; white-space: pre; }
+    .tk-kw { color: #c792ea; } .tk-fn { color: #82aaff; } .tk-str { color: #c3e88d; } .tk-num { color: #f78c6c; }
+    .tk-cm { color: #5a6885; font-style: italic; } .tk-cls { color: #ffcb6b; } .tk-bi { color: #89ddff; }
+    .editor-foot { display: flex; gap: 10px; padding: 12px 16px; background: #0d1424; border-top: 1px solid #1f2937; font-size: 12px; color: #6b7794; }
+    .editor-foot .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; background: #11192b; }
+    .editor-foot .chip .d { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(28px,4vw,56px); align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hl-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px;
+      transition: transform .25s, border-color .25s, background .25s; position: relative; overflow: hidden;
+    }
+    .hl-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); opacity: 0; transition: opacity .25s; }
+    .hl-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+    .hl-card:hover::before { opacity: 1; }
+    .hl-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--grad-soft); color: var(--purple); margin-bottom: 14px; }
+    .hl-icon svg { width: 21px; height: 21px; }
+    .hl-card h4 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .hl-card p { font-size: 13px; color: var(--muted-2); }
+
+    /* ============================================================
+       SKILLS
+       ============================================================ */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      transition: transform .25s, border-color .25s; position: relative; overflow: hidden;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+    .skill-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .skill-icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--grad-soft); color: var(--cyan); }
+    .skill-icon svg { width: 22px; height: 22px; }
+    .skill-head h3 { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--border); transition: all .2s;
+    }
+    .tag:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-1px); }
+
+    /* ============================================================
+       PROJECTS
+       ============================================================ */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--purple); box-shadow: var(--shadow-glow); }
+    .project-thumb { aspect-ratio: 16/9; background: var(--code-bg); position: relative; overflow: hidden; }
+    .project-thumb svg { width: 100%; height: 100%; }
+    .project-cat {
+      position: absolute; top: 12px; left: 12px; z-index: 2; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: .04em; color: var(--cyan); background: rgba(10,14,26,.72);
+      padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(6,182,212,.3);
+    }
+    .project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .project-body h3 { font-family: 'Poppins', sans-serif; font-size: 17.5px; font-weight: 600; margin-bottom: 10px; }
+    .project-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; flex: 1; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .project-tech .tag { font-size: 11.5px; padding: 4px 9px; }
+    .project-actions { display: flex; gap: 9px; }
+    .project-actions .btn { flex: 1; }
+
+    /* ============================================================
+       EXPERIENCE TIMELINE
+       ============================================================ */
+    .timeline { position: relative; max-width: 760px; margin: 0 auto; padding-left: 34px; }
+    .timeline::before { content: ''; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--purple), var(--cyan)); opacity: .35; }
+    .tl-item { position: relative; margin-bottom: 36px; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot { position: absolute; left: -34px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); border: 3px solid var(--purple); box-shadow: 0 0 0 4px rgba(139,92,246,.15); }
+    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; transition: border-color .25s, transform .25s; }
+    .tl-card:hover { border-color: var(--purple); transform: translateX(4px); }
+    .tl-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .tl-role { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 600; }
+    .tl-company { color: var(--cyan); font-size: 14px; font-weight: 500; }
+    .tl-period { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted-2); }
+    .tl-list { margin-top: 12px; }
+    .tl-list li { position: relative; padding-left: 22px; margin-bottom: 8px; color: var(--muted); font-size: 14.5px; }
+    .tl-list li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--grad); }
+    .tl-note { margin-top: 10px; font-size: 13px; color: var(--muted-2); font-style: italic; }
+
+    /* ============================================================
+       EDUCATION
+       ============================================================ */
+    .edu-card {
+      max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+      transition: border-color .25s, transform .25s;
+    }
+    .edu-card:hover { border-color: var(--purple); transform: translateY(-3px); }
+    .edu-main { display: flex; align-items: center; gap: 18px; }
+    .edu-icon { width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center; background: var(--grad-soft); color: var(--purple); flex-shrink: 0; }
+    .edu-icon svg { width: 26px; height: 26px; }
+    .edu-main h3 { font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 600; }
+    .edu-main .inst { color: var(--cyan); font-size: 14.5px; margin-top: 2px; }
+    .edu-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .edu-pill { padding: 8px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; }
+    .edu-pill .label { color: var(--muted-2); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+    .edu-pill .val { color: var(--text); font-weight: 600; }
+
+    /* ============================================================
+       GITHUB
+       ============================================================ */
+    .gh-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px,4vw,40px); align-items: center; }
+    .gh-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 30px;
+      transition: border-color .25s;
+    }
+    .gh-card:hover { border-color: var(--purple); }
+    .gh-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .gh-avatar { width: 54px; height: 54px; border-radius: 13px; background: var(--grad); display: grid; place-items: center; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; }
+    .gh-head h3 { font-family: 'Poppins', sans-serif; font-size: 18px; }
+    .gh-head .handle { color: var(--muted); font-size: 13.5px; font-family: 'JetBrains Mono', monospace; }
+    .gh-bio { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
+    .gh-stats { display: flex; gap: 14px; margin-bottom: 20px; }
+    .gh-stat { flex: 1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 14px; text-align: center; }
+    .gh-stat .num { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; }
+    .gh-stat .num.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .gh-stat .lbl { font-size: 11.5px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .06em; }
+    .gh-repos h4 { font-size: 13px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+    .gh-repo-list { display: flex; flex-direction: column; gap: 9px; }
+    .gh-repo {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 13.5px; transition: border-color .2s, transform .2s;
+    }
+    .gh-repo:hover { border-color: var(--purple); transform: translateX(3px); }
+    .gh-repo svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+    .gh-repo span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gh-repo .ext { color: var(--muted-2); font-size: 12px; }
+    .gh-note { margin-top: 16px; font-size: 12.5px; color: var(--muted-2); display: flex; gap: 8px; align-items: flex-start; }
+    .gh-visual { display: grid; gap: 14px; }
+    .gh-lang-row { display: flex; align-items: center; gap: 12px; }
+    .gh-lang-row .name { width: 110px; font-size: 13.5px; font-family: 'JetBrains Mono', monospace; }
+    .gh-lang-bar { flex: 1; height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+    .gh-lang-fill { height: 100%; border-radius: 6px; }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px,4vw,44px); align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px; padding: 18px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 13px; transition: border-color .2s, transform .2s;
+    }
+    .contact-item:hover { border-color: var(--purple); transform: translateY(-2px); }
+    .contact-item .ic { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: var(--grad-soft); color: var(--cyan); flex-shrink: 0; }
+    .contact-item .ic svg { width: 21px; height: 21px; }
+    .contact-item .meta .lbl { font-size: 12px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .07em; }
+    .contact-item .meta .val { font-size: 15px; font-weight: 500; word-break: break-all; }
+    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 14.5px; transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,92,246,.18); }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .form-note { margin-top: 12px; font-size: 12.5px; color: var(--muted-2); display: flex; gap: 8px; align-items: flex-start; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer { border-top: 1px solid var(--border); padding: 40px 0; background: var(--bg-2); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-inner .brand { font-size: 16px; }
+    .footer-meta { color: var(--muted-2); font-size: 13px; }
+    .footer-social { display: flex; gap: 10px; }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200; background: rgba(5,8,16,.7); backdrop-filter: blur(6px);
+      display: none; align-items: flex-start; justify-content: center; padding: clamp(16px,4vw,48px); overflow-y: auto;
+    }
+    .modal-overlay.open { display: flex; animation: fade .25s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; max-width: 760px; width: 100%;
+      margin: auto; box-shadow: var(--shadow-glow); animation: rise .3s ease;
+    }
+    @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head { position: relative; padding: 24px 28px 0; }
+    .modal-cat { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); margin-bottom: 8px; }
+    .modal-title { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; padding-right: 40px; }
+    .modal-close { position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); }
+    .modal-close:hover { border-color: var(--purple); color: var(--purple); }
+    .modal-close svg { width: 18px; height: 18px; }
+    .modal-body { padding: 18px 28px 28px; }
+    .modal-body .project-tech { margin-bottom: 20px; }
+    .md-block { margin-bottom: 20px; }
+    .md-block h4 { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .md-block h4::before { content: ''; width: 14px; height: 2px; border-radius: 2px; background: var(--grad); }
+    .md-block p { color: var(--muted); font-size: 14.5px; }
+    .md-block ol { padding-left: 20px; }
+    .md-block ol li { color: var(--muted); font-size: 14.5px; margin-bottom: 7px; }
+    .md-block ol li::marker { color: var(--purple); }
+    .md-callout {
+      padding: 14px 16px; border-radius: 11px; background: var(--grad-soft); border: 1px solid rgba(139,92,246,.3);
+      font-size: 13px; color: var(--text); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px;
+    }
+    .md-callout svg { width: 18px; height: 18px; color: var(--purple); flex-shrink: 0; margin-top: 1px; }
+    .modal-foot { display: flex; gap: 12px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    /* ============================================================
+       TOAST + BACK TO TOP
+       ============================================================ */
+    .toast-wrap { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 300; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .toast {
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--purple);
+      padding: 13px 18px; border-radius: 11px; font-size: 14px; box-shadow: var(--shadow-glow);
+      animation: rise .25s ease; max-width: 90vw;
+    }
+    .toast.info { border-left-color: var(--cyan); }
+    .to-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 90; width: 46px; height: 46px; border-radius: 12px;
+      display: grid; place-items: center; background: var(--grad); color: #fff; box-shadow: var(--shadow-glow);
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .3s, transform .3s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .to-top svg { width: 22px; height: 22px; }
+
+    /* ============================================================
+       REVEAL ANIMATIONS
+       ============================================================ */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+      .blob { animation: none; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .gh-wrap, .contact-grid { grid-template-columns: 1fr; }
+      .gh-visual { order: -1; }
+    }
+    @media (max-width: 760px) {
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 18px 18px;
+        transform: translateY(-130%); transition: transform .35s ease; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5);
+      }
+      .nav-links.open { transform: translateY(0); }
+      .nav-links a { padding: 13px 12px; border-radius: 8px; }
+      .nav-links a.active::after { display: none; }
+      .menu-toggle { display: grid; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; align-items: flex-start; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 440px) {
+      .container { padding: 0 18px; }
+      .hero-cta .btn { flex: 1; }
+      .gh-stats { flex-wrap: wrap; }
+      .gh-stat { min-width: calc(50% - 7px); }
+    }
+  </style>
 </head>
 <body>
+  <!-- ============================ NAV ============================ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Sona S S home">
+        <span class="logo">S</span>
+        <span>Sona<span class="dot">.</span>SS</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
-  <div class="container-fluid">
-    <a class="navbar-brand fs-4" href="#">Port<span class="logo">folio</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto text-center">
-        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-        <li class="nav-item">
-          <a class="nav-link" href="#contact">
-            <button class="btn btn-outline-danger">Contact</button>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-left reveal">
+        <span class="hero-badge"><span class="pulse"></span> Available for Python / ML / Data roles</span>
+        <h1>Hi, I'm <span class="grad">Sona S S</span></h1>
+        <p class="hero-role">Python Developer<span class="sep">/</span>AI &amp; Machine Learning Enthusiast</p>
+        <p class="hero-intro">I build Python applications, explore data-driven solutions, and develop machine learning and deep learning projects — from regression and classification models to CNN and RNN implementations and end-to-end data analysis.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View My Projects
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-        </li>
-      </ul>
+          <a href="Sona_SS_Resume.pdf" download class="btn btn-outline" id="resumeBtn">Download Resume
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+        <div class="hero-social">
+          <a href="https://github.com/Sonasunils" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub profile" title="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.61 8.21 11.16.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.72-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.23 1.84 1.23 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.84 0-1.29.47-2.35 1.23-3.18-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.3-1.53 3.3-1.21 3.3-1.21.65 1.64.24 2.85.12 3.15.77.83 1.23 1.89 1.23 3.18 0 4.54-2.81 5.54-5.49 5.83.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .31.22.68.83.56A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg>
+          </a>
+          <a href="#" id="linkedinBtn" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn profile" title="LinkedIn (to be configured)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <span class="sep-text">// Let's connect</span>
+        </div>
+      </div>
+
+      <!-- Code editor mockup -->
+      <div class="hero-right reveal">
+        <div class="editor" aria-hidden="true">
+          <div class="editor-bar">
+            <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <span class="file">app.py — house_price_prediction</span>
+          </div>
+          <div class="editor-body"><span class="ln"><span class="tk-kw">import</span> numpy <span class="tk-kw">as</span> np</span><span class="ln"><span class="tk-kw">from</span> flask <span class="tk-kw">import</span> Flask, request, render_template</span><span class="ln"><span class="tk-kw">from</span> sklearn.linear_model <span class="tk-kw">import</span> <span class="tk-cls">LinearRegression</span></span><span class="ln"><span class="tk-kw">import</span> pickle</span><span class="ln">&nbsp;</span><span class="ln">app = <span class="tk-cls">Flask</span>(__name__)</span><span class="ln">model = pickle.<span class="tk-fn">load</span>(<span class="tk-fn">open</span>(<span class="tk-str">"model2.pkl"</span>, <span class="tk-str">"rb"</span>))</span><span class="ln">&nbsp;</span><span class="ln"><span class="tk-cm"># serve a prediction from user input</span></span><span class="ln"><span class="tk-bi">@app.route</span>(<span class="tk-str">"/predict"</span>, methods=[<span class="tk-str">"POST"</span>])</span><span class="ln"><span class="tk-kw">def</span> <span class="tk-fn">predict</span>():</span><span class="ln">    features = [<span class="tk-fn">float</span>(x) <span class="tk-kw">for</span> x <span class="tk-kw">in</span> request.form.values()]</span><span class="ln">    prediction = model.<span class="tk-fn">predict</span>([features])</span><span class="ln">    <span class="tk-kw">return</span> <span class="tk-fn">render_template</span>(<span class="tk-str">"index.html"</span>,</span><span class="ln">                             prediction=prediction[<span class="tk-num">0</span>])</span></div>
+          <div class="editor-foot">
+            <span class="chip"><span class="d" style="background:#8b5cf6"></span> Python</span>
+            <span class="chip"><span class="d" style="background:#3b82f6"></span> Flask</span>
+            <span class="chip"><span class="d" style="background:#06b6d4"></span> scikit-learn</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</nav>
+  </section>
 
-<!-- About Hero -->
-<section class="about d-flex flex-column justify-content-center align-items-center text-light" id="about">
-  <div class="text-center mt-5 pt-5">
-    <p class="display-5 fw-bold">Hi, my name is <span class="text-danger">SONA</span></p>
-    <p class="lead">Dedicated AI/ML and software engineering enthusiast.</p>
-    <div class="d-flex justify-content-center social-icons mt-3">
-      <a href="#" target="_blank"><i class="bi bi-instagram ss"></i></a>
-      <a href="http://github.com/Sonasunils" target="_blank"><i class="bi bi-github ss"></i></a>
-      <a href="https://www.linkedin.com/in/sona-s-s-b469a6190/" target="_blank"><i class="bi bi-linkedin ss"></i></a>
-      <a href="https://www.canva.com/design/DAGNhEkZY8M/NN49Gxv1gwavTO6n1A-0LA/view?utm_content=DAGNhEkZY8M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he0a6a60aff"><button class="btn btn-outline-danger">Download resume</button></a>
+  <!-- ============================ ABOUT ============================ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 — About</span>
+        <h2 class="section-title">About <span class="grad">Me</span></h2>
+        <p class="section-sub">A short introduction to my background, experience and what I care about as a developer.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I am an <strong>IT graduate</strong> (B.Tech, Information Technology, 2023) with professional experience in software development and technical training. My hands-on work spans <strong>Python, SQL, web development, data analysis, machine learning, and deep learning</strong>.</p>
+          <p>I enjoy developing practical projects that solve real-world problems using data-driven approaches. My project experience includes predictive modelling, data analysis, image classification, recurrent neural networks, and machine learning web applications built with Flask — where a trained model is served through a real, interactive interface.</p>
+          <p>Alongside development, I have experience explaining technical concepts and guiding students through programming and project development, which has strengthened my ability to communicate complex ideas clearly and structure learning step by step.</p>
+          <p>I am currently focused on <strong>AI, Machine Learning, Deep Learning, and Data Science</strong>, and I am open to Python Developer, Junior Machine Learning Engineer, Data Analyst, and AI/ML-related roles.</p>
+        </div>
+        <div class="about-highlights reveal">
+          <div class="hl-card">
+            <div class="hl-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <h4>B.Tech Information Technology</h4>
+            <p>Graduated 2023</p>
+          </div>
+          <div class="hl-card">
+            <div class="hl-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <h4>Software Development</h4>
+            <p>Professional experience</p>
+          </div>
+          <div class="hl-card">
+            <div class="hl-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42a12 12 0 0 1 0 5.84L12 18l-6.16-3.42a12 12 0 0 1 0-5.84L12 9"/></svg></div>
+            <h4>Software Training</h4>
+            <p>Teaching &amp; mentoring</p>
+          </div>
+          <div class="hl-card">
+            <div class="hl-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+            <h4>Python &amp; ML Projects</h4>
+            <p>Hands-on implementations</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- About Me -->
-<section class="about-me bg-light py-5">
-  <div class="container">
-    <h2 class="text-center text-dark mb-4">About Me</h2>
-    <p class="lead text-center text-muted">I am a passionate and detail-oriented full-stack web developer with a strong foundation in <strong>Python</strong> and <strong>Django</strong>. I build responsive and dynamic websites using <strong>HTML5</strong>, <strong>CSS3</strong>, <strong>JavaScript</strong>, and <strong>Bootstrap</strong>.</p>
-    <p class="text-center text-muted">I enjoy solving complex problems and turning them into elegant, simple solutions. I thrive in collaborative environments and love learning new tools and technologies.</p>
-  </div>
-</section>
+  <!-- Sections below are injected/rendered; containers exist for SEO + fallback -->
+  <section id="skills"><div class="container"><div class="section-head reveal"><span class="eyebrow">02 — Skills</span><h2 class="section-title">Technical <span class="grad">Skills</span></h2><p class="section-sub">Grouped by domain. Tags reflect the tools and concepts I work with — no arbitrary proficiency percentages.</p></div><div class="skills-grid" id="skillsGrid"></div></div></section>
 
-<!-- Projects -->
-<section id="projects" class="py-5 bg-white">
-  <div class="container">
-    <h2 class="text-center mb-5 text-danger">PROJECTS</h2>
-    <div class="row g-4">
+  <section id="projects"><div class="container"><div class="section-head reveal"><span class="eyebrow">03 — Projects</span><h2 class="section-title">Featured <span class="grad">Projects</span></h2><p class="section-sub">A selection of my machine learning, deep learning and data analysis work. Click any project to see objectives, workflow and verified details.</p></div><div class="projects-grid" id="projectsGrid"></div></div></section>
 
-      <!-- Project 1 -->
-      <div class="col-md-6">
-        <div class="card h-100 shadow">
-          <div class="card-body">
-            <h5 class="card-title text-primary">Library Management System</h5>
-            <p class="card-text">A Java-based application for adding, deleting, issuing, and returning books. It simplifies cataloging and overdue management.</p>
-          </div>
-        </div>
+  <section id="experience"><div class="container"><div class="section-head reveal"><span class="eyebrow">04 — Experience</span><h2 class="section-title">Professional <span class="grad">Experience</span></h2><p class="section-sub">My roles across software engineering and technical training.</p></div><div class="timeline" id="timeline"></div></div></section>
+
+  <section id="education"><div class="container"><div class="section-head reveal"><span class="eyebrow">05 — Education</span><h2 class="section-title">Education</h2></div><div id="eduWrap"></div></div></section>
+
+  <section id="github"><div class="container"><div class="section-head reveal"><span class="eyebrow">06 — GitHub</span><h2 class="section-title">GitHub &amp; <span class="grad">Open Source</span></h2><p class="section-sub">My public repositories and featured work. Repository links below are live.</p></div><div class="gh-wrap" id="ghWrap"></div></div></section>
+
+  <section id="contact"><div class="container"><div class="section-head reveal"><span class="eyebrow">07 — Contact</span><h2 class="section-title">Get In <span class="grad">Touch</span></h2><p class="section-sub">Have a role or project in mind? Reach out using the details or the form below.</p></div><div class="contact-grid" id="contactWrap"></div></div></section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="brand"><span class="logo">S</span><span>Sona<span class="dot">.</span>SS</span></a>
+      <p class="footer-meta">© <span id="year"></span> Sona S S — Python Developer &amp; ML Practitioner. Built with care.</p>
+      <div class="footer-social">
+        <a href="https://github.com/Sonasunils" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.61 8.21 11.16.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.72-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.23 1.84 1.23 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.84 0-1.29.47-2.35 1.23-3.18-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.3-1.53 3.3-1.21 3.3-1.21.65 1.64.24 2.85.12 3.15.77.83 1.23 1.89 1.23 3.18 0 4.54-2.81 5.54-5.49 5.83.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .31.22.68.83.56A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg></a>
+        <a href="#" id="linkedinBtnFooter" class="icon-btn" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
       </div>
-
-      <!-- Project 2 -->
-      <div class="col-md-6">
-        <div class="card h-100 shadow">
-          <div class="card-body">
-            <h5 class="card-title text-primary">Chat-bot for College Website</h5>
-            <p class="card-text">Built using RASA framework, it answers college-related queries using Natural Language Understanding (NLU).</p>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- Skills -->
-<section id="skills" class="py-5 bg-dark text-light">
-  <div class="container">
-    <h2 class="text-center text-danger mb-5">SKILL SET</h2>
-    <div class="row g-4 text-center">
+  <!-- Modal + toast + back to top -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-      <!-- Front-end -->
-      <div class="col-md-4">
-        <div class="card bg-secondary border-0 h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title text-warning">Front-End</h5>
-            <p><i class="bi bi-filetype-html skill-icon"></i> HTML5</p>
-            <p><i class="bi bi-filetype-css skill-icon"></i> CSS3</p>
-            <p><i class="bi bi-filetype-js skill-icon"></i> JavaScript</p>
-            <p><i class="bi bi-bootstrap skill-icon"></i> Bootstrap</p>
+  <script>
+  /* ============================================================
+     CONFIG — edit these to personalise (see README)
+     ============================================================ */
+  const CONFIG = {
+    github: "https://github.com/Sonasunils",
+    email: "your.email@example.com",                       // ← add your real email
+    linkedin: "https://www.linkedin.com/in/sona-s-s-b469a6190",
+    // Resume points to your Canva design (opens in a new tab). To use a direct
+    // PDF download instead, set this to "Sona_SS_Resume.pdf" — a generated
+    // fallback PDF is already included in this folder.
+    resume: "https://www.canva.com/design/DAGNhEkZY8M/NN49Gxv1gwavTO6n1A-0LA/view?utm_content=DAGNhEkZY8M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he0a6a60aff",
+    resumeLocal: "Sona_SS_Resume.pdf"
+  };
+
+  const ICONS = {
+    github: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.2 3.44 9.61 8.21 11.16.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.72-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.23 1.84 1.23 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.84 0-1.29.47-2.35 1.23-3.18-.12-.3-.53-1.51.12-3.15 0 0 1-.32 3.3 1.21a11.6 11.6 0 0 1 6 0c2.3-1.53 3.3-1.21 3.3-1.21.65 1.64.24 2.85.12 3.15.77.83 1.23 1.89 1.23 3.18 0 4.54-2.81 5.54-5.49 5.83.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .31.22.68.83.56A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg>',
+    linkedin: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>',
+    external: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    code: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    chart: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    brain: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"/></svg>',
+    layers: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    eye: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    globe: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    database: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+    terminal: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+    mail: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+    download: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+    info: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    close: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    cap: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+  };
+
+  /* ============================================================
+     SKILLS DATA
+     ============================================================ */
+  const SKILLS = [
+    { icon: "code", title: "Programming Languages", items: ["Python","SQL","HTML","CSS","JavaScript"] },
+    { icon: "chart", title: "Data Analysis", items: ["NumPy","Pandas","Matplotlib","Seaborn","Microsoft Excel","Power BI"] },
+    { icon: "brain", title: "Machine Learning", items: ["Scikit-learn","Regression","Classification","Clustering","Data Preprocessing","Feature Engineering","Model Evaluation"] },
+    { icon: "layers", title: "Deep Learning", items: ["ANN","CNN","RNN","LSTM","TensorFlow","Keras"] },
+    { icon: "eye", title: "Computer Vision & NLP", items: ["OpenCV","Image Classification","Text Preprocessing","Sentiment & Emotion Classification"] },
+    { icon: "globe", title: "Web Development", items: ["Flask","Django","Bootstrap","HTML","CSS","JavaScript"] },
+    { icon: "database", title: "Databases", items: ["MySQL"] },
+    { icon: "terminal", title: "Development Tools", items: ["Jupyter Notebook","Google Colab","VS Code","Git","GitHub"] }
+  ];
+
+  /* ============================================================
+     PROJECT THUMBNAILS (inline SVG, original artwork)
+     ============================================================ */
+  const THUMBS = {
+    regression: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rg1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><line x1="34" y1="148" x2="300" y2="148" stroke="#1f2937"/><line x1="34" y1="20" x2="34" y2="148" stroke="#1f2937"/><g fill="#8b5cf6"><circle cx="58" cy="132" r="3.5"/><circle cx="78" cy="120" r="3.5"/><circle cx="96" cy="126" r="3.5"/><circle cx="120" cy="104" r="3.5"/><circle cx="142" cy="112" r="3.5"/><circle cx="166" cy="92" r="3.5"/><circle cx="190" cy="84" r="3.5"/><circle cx="214" cy="72" r="3.5"/><circle cx="240" cy="64" r="3.5"/><circle cx="266" cy="52" r="3.5"/><circle cx="288" cy="44" r="3.5"/></g><line x1="40" y1="138" x2="296" y2="40" stroke="url(#rg1)" stroke-width="3" stroke-linecap="round"/><text x="160" y="172" text-anchor="middle" fill="#475569" font-family="JetBrains Mono,monospace" font-size="11">y = wx + b</text></svg>`,
+    classification: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cl1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><line x1="34" y1="148" x2="300" y2="148" stroke="#1f2937"/><line x1="34" y1="20" x2="34" y2="148" stroke="#1f2937"/><g fill="#3b82f6"><circle cx="70" cy="120" r="4"/><circle cx="92" cy="108" r="4"/><circle cx="80" cy="96" r="4"/><circle cx="104" cy="124" r="4"/><circle cx="112" cy="100" r="4"/></g><g fill="#06b6d4"><circle cx="210" cy="60" r="4"/><circle cx="232" cy="48" r="4"/><circle cx="244" cy="72" r="4"/><circle cx="220" cy="80" r="4"/><circle cx="256" cy="56" r="4"/></g><line x1="50" y1="140" x2="290" y2="34" stroke="url(#cl1)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/><text x="160" y="172" text-anchor="middle" fill="#475569" font-family="JetBrains Mono,monospace" font-size="11">decision boundary</text></svg>`,
+    cnn: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cn1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><g stroke="#1f2937"><g transform="translate(40,46)"><rect width="44" height="44" fill="none" stroke="#334155"/><line x1="11" y1="0" x2="11" y2="44"/><line x1="22" y1="0" x2="22" y2="44"/><line x1="33" y1="0" x2="33" y2="44"/><line x1="0" y1="11" x2="44" y2="11"/><line x1="0" y1="22" x2="44" y2="22"/><line x1="0" y1="33" x2="44" y2="33"/></g></g><g fill="url(#cn1)" opacity=".85"><rect x="118" y="58" width="26" height="26" rx="3"/><rect x="150" y="64" width="22" height="22" rx="3"/><rect x="178" y="70" width="18" height="18" rx="3"/></g><g fill="#3b82f6"><circle cx="232" cy="78" r="4"/><circle cx="248" cy="66" r="4"/><circle cx="248" cy="90" r="4"/><circle cx="264" cy="78" r="4"/><circle cx="232" cy="100" r="4"/><circle cx="264" cy="100" r="4"/></g><g stroke="url(#cn1)" stroke-width="1.4" opacity=".5"><line x1="84" y1="68" x2="118" y2="71"/><line x1="84" y1="90" x2="150" y2="75"/><line x1="176" y1="75" x2="232" y2="78"/></g><text x="160" y="158" text-anchor="middle" fill="#475569" font-family="JetBrains Mono,monospace" font-size="11">Conv → Pool → Dense</text></svg>`,
+    rnn: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rn1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><line x1="30" y1="95" x2="290" y2="95" stroke="#1f2937" stroke-dasharray="4 4"/><g><g transform="translate(56,72)"><rect width="34" height="46" rx="6" fill="#11192b" stroke="url(#rn1)" stroke-width="1.6"/><text x="17" y="28" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono,monospace" font-size="13">h₁</text></g><g transform="translate(130,72)"><rect width="34" height="46" rx="6" fill="#11192b" stroke="url(#rn1)" stroke-width="1.6"/><text x="17" y="28" text-anchor="middle" fill="#3b82f6" font-family="JetBrains Mono,monospace" font-size="13">h₂</text></g><g transform="translate(204,72)"><rect width="34" height="46" rx="6" fill="#11192b" stroke="url(#rn1)" stroke-width="1.6"/><text x="17" y="28" text-anchor="middle" fill="#06b6d4" font-family="JetBrains Mono,monospace" font-size="13">h₃</text></g></g><g stroke="url(#rn1)" stroke-width="1.8" marker-end="url(#arr)"><line x1="90" y1="95" x2="128" y2="95"/><line x1="164" y1="95" x2="202" y2="95"/></g><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#06b6d4"/></marker></defs><g fill="#475569" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle"><text x="73" y="138">word₁</text><text x="147" y="138">word₂</text><text x="221" y="138">word₃</text></g><text x="160" y="36" text-anchor="middle" fill="#93a0bd" font-family="JetBrains Mono,monospace" font-size="11">sequence → emotion</text></svg>`,
+    netflix: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><line x1="34" y1="148" x2="300" y2="148" stroke="#1f2937"/><line x1="34" y1="20" x2="34" y2="148" stroke="#1f2937"/><rect x="60" y="40" width="44" height="108" rx="3" fill="url(#nf1)"/><rect x="124" y="74" width="44" height="74" rx="3" fill="#3b82f6" opacity=".8"/><g fill="#475569" font-family="JetBrains Mono,monospace" font-size="10"><text x="82" y="166" text-anchor="middle">Movies</text><text x="146" y="166" text-anchor="middle">TV Shows</text></g><text x="270" y="60" fill="#06b6d4" font-family="JetBrains Mono,monospace" font-size="11">6,128</text><text x="270" y="100" fill="#3b82f6" font-family="JetBrains Mono,monospace" font-size="11">2,676</text></svg>`,
+    smartphone: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><line x1="34" y1="148" x2="300" y2="148" stroke="#1f2937"/><line x1="34" y1="20" x2="34" y2="148" stroke="#1f2937"/><polyline points="44,120 80,100 116,110 152,80 188,70 224,50 260,58 296,40" fill="none" stroke="url(#sp1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#8b5cf6"><circle cx="80" cy="100" r="3.5"/><circle cx="116" cy="110" r="3.5"/><circle cx="152" cy="80" r="3.5"/><circle cx="188" cy="70" r="3.5"/><circle cx="224" cy="50" r="3.5"/><circle cx="260" cy="58" r="3.5"/></g><text x="160" y="172" text-anchor="middle" fill="#475569" font-family="JetBrains Mono,monospace" font-size="11">usage vs addiction score</text></svg>`,
+    aiml: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ai1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="320" height="180" fill="#0b1120"/><g stroke="url(#ai1)" stroke-width="1.4" opacity=".45" fill="none"><line x1="160" y1="40" x2="70" y2="96"/><line x1="160" y1="40" x2="160" y2="96"/><line x1="160" y1="40" x2="250" y2="96"/><line x1="70" y1="96" x2="50" y2="150"/><line x1="70" y1="96" x2="92" y2="150"/><line x1="160" y1="96" x2="140" y2="150"/><line x1="160" y1="96" x2="182" y2="150"/><line x1="250" y1="96" x2="230" y2="150"/><line x1="250" y1="96" x2="272" y2="150"/></g><g font-family="JetBrains Mono,monospace" font-size="10" fill="#93a0bd" text-anchor="middle"><circle cx="160" cy="40" r="6" fill="url(#ai1)"/><text x="160" y="28" fill="#e6ebf5">AI / ML</text><circle cx="70" cy="96" r="5" fill="#8b5cf6"/><text x="70" y="84">Python</text><circle cx="160" cy="96" r="5" fill="#3b82f6"/><text x="160" y="84">Data</text><circle cx="250" cy="96" r="5" fill="#06b6d4"/><text x="250" y="84">ML/DL</text><g fill="#475569" font-size="9"><circle cx="50" cy="150" r="3.5" fill="#8b5cf6"/><text x="50" y="170">NumPy</text><circle cx="92" cy="150" r="3.5" fill="#8b5cf6"/><text x="92" y="170">Pandas</text><circle cx="140" cy="150" r="3.5" fill="#3b82f6"/><text x="140" y="170">OpenCV</text><circle cx="182" cy="150" r="3.5" fill="#3b82f6"/><text x="182" y="170">Power BI</text><circle cx="230" cy="150" r="3.5" fill="#06b6d4"/><text x="230" y="170">sklearn</text><circle cx="272" cy="150" r="3.5" fill="#06b6d4"/><text x="272" y="170">Keras</text></g></g></svg>`
+  };
+
+  /* ============================================================
+     PROJECTS DATA — add / edit projects here
+     ============================================================ */
+  const PROJECTS = [
+    {
+      id: "house-price",
+      thumb: "regression",
+      title: "House Price Prediction",
+      category: "Machine Learning | Regression | Flask",
+      short: "A regression-based ML model that predicts house prices from property features, trained with scikit-learn and served through a Flask web interface for real-time predictions.",
+      tags: ["Python","Flask","scikit-learn","Linear Regression","NumPy","Pandas","Pickle","HTML/CSS"],
+      repo: "https://github.com/Sonasunils/house_price_prediction_using_ml_flask",
+      details: {
+        overview: "An end-to-end machine learning application that predicts house prices from property attributes. A Linear Regression model is trained with scikit-learn, serialized with pickle, and served through a Flask web application that lets users enter property details and receive a predicted price in real time.",
+        problem: "Estimating a property's market price from its features is a classic regression problem. Buyers, sellers and agents benefit from a quick, data-driven price estimate rather than relying on intuition alone.",
+        objective: "Build a regression-based ML model for price prediction, save and reuse the trained model using pickle, create a user-friendly web UI using Flask, and connect the ML model with the frontend for real-time predictions.",
+        dataset: "The repository does not include a named dataset file. The model accepts housing features such as area, number of bedrooms, number of bathrooms, age of the property, and location as inputs. (Dataset details are not documented in the repository README.)",
+        technologies: ["Python","Flask","scikit-learn (Linear Regression)","NumPy","Pandas","Pickle","HTML","CSS"],
+        workflow: [
+          "Train a Linear Regression model on housing features (line.py).",
+          "Serialize the trained model to model2.pkl using pickle.",
+          "Load the pickled model in app.py and serve a Flask web application.",
+          "Present a web form (templates/) where users enter area, bedrooms, bathrooms, age and location.",
+          "Return the predicted price to the user in real time."
+        ],
+        approach: "Supervised regression using scikit-learn's Linear Regression. The trained model is persisted with pickle so the web app can serve predictions without retraining on every request.",
+        results: "No accuracy or evaluation metrics are documented in the repository.",
+        learnings: "Model persistence with pickle, decoupling model training from inference, and integrating a trained scikit-learn model with a Flask frontend for end-to-end prediction."
+      }
+    },
+    {
+      id: "salary-prediction",
+      thumb: "classification",
+      title: "Salary Prediction",
+      category: "Machine Learning | Predictive Modelling | Flask",
+      short: "A salary prediction web application built with Flask. A logistic regression model is trained on salary data, persisted, and served through a Flask interface that returns predictions from user input.",
+      tags: ["Python","Flask","scikit-learn","Logistic Regression","Pandas","Pickle","HTML/CSS"],
+      repo: "https://github.com/Sonasunils/salary_prediction_logistic_regression_flask_ml",
+      note: "This repository has no README. The model, workflow and technologies above are inferred from the repository name and file structure (salary.py, salary_model.pkl, salary_data.csv, app.py, templates/). Specific implementation details were not publicly documented at the time of inspection.",
+      details: {
+        overview: "A salary prediction web application built with Flask. A logistic regression model is trained on salary data, persisted, and served through a Flask interface that returns predictions from user input.",
+        problem: "Predicting whether a salary falls above or below a threshold based on relevant features is a practical demonstration of applying binary classification to a real dataset.",
+        objective: "Train a logistic regression model on salary data, serialize it, and expose it through a Flask web application that accepts user input and returns a prediction.",
+        dataset: "salary_data.csv — included in the repository. (Column details are not documented; the repository has no README.)",
+        technologies: ["Python","Flask","scikit-learn (Logistic Regression — inferred)","Pandas","Pickle","HTML/CSS"],
+        workflow: [
+          "Train a logistic regression model on salary_data.csv (salary.py).",
+          "Serialize the trained model to salary_model.pkl.",
+          "Load the model in app.py and serve a Flask web application (templates/).",
+          "Accept user input through the web form and return a salary prediction."
+        ],
+        approach: "Supervised binary classification with logistic regression, inferred from the repository name and file structure. The model is persisted with pickle and served via Flask.",
+        results: "No accuracy or evaluation metrics are documented.",
+        learnings: "Building a classification model, persisting it, and wrapping it in a lightweight Flask web application."
+      }
+    },
+    {
+      id: "plant-disease",
+      thumb: "cnn",
+      title: "Plant Disease Classification",
+      category: "Deep Learning | CNN | Computer Vision",
+      short: "An image classification project that uses a Convolutional Neural Network to identify plant diseases from leaf images, covering preprocessing, architecture, training and evaluation.",
+      tags: ["Python","Deep Learning","CNN","Image Preprocessing"],
+      repo: "",
+      note: "This project is presented based on the provided description; a public repository link was not supplied, so specific framework, architecture, dataset and performance details are not verified here.",
+      details: {
+        overview: "An image classification project that uses a Convolutional Neural Network (CNN) to identify plant diseases from leaf images.",
+        problem: "Early and accurate identification of plant diseases from images helps farmers take timely action. Automating this with a CNN can scale visual diagnosis beyond manual inspection.",
+        objective: "Build a CNN-based image classifier that categorises plant leaf images by disease, covering preprocessing, model training and evaluation.",
+        dataset: "Not publicly documented in a linked repository. Specific plant categories and dataset size are available on request.",
+        technologies: ["Python","Deep Learning","Convolutional Neural Networks (CNN)","Image Preprocessing"],
+        workflow: [
+          "Image preprocessing (resizing, normalisation, augmentation as applicable).",
+          "CNN architecture design (convolution, pooling, dense layers).",
+          "Model training on the labelled image dataset.",
+          "Image classification and prediction on new samples.",
+          "Evaluation of model performance."
+        ],
+        approach: "Supervised deep learning with a Convolutional Neural Network for image classification.",
+        results: "Specific architecture, dataset details and accuracy are not publicly documented. Available on request.",
+        learnings: "Working with image data, designing a CNN architecture, and evaluating an image classifier."
+      }
+    },
+    {
+      id: "movie-emotion",
+      thumb: "rnn",
+      title: "Movie Emotion Classification",
+      category: "Deep Learning | RNN | NLP",
+      short: "A recurrent neural network project that analyses movie-related text and classifies the emotion expressed, covering preprocessing, tokenization, model development and evaluation.",
+      tags: ["Python","Deep Learning","RNN","NLP","Text Preprocessing"],
+      repo: "",
+      note: "This project is presented based on the provided description; a public repository link was not supplied, so specific NLP techniques and performance metrics are not verified here.",
+      details: {
+        overview: "A recurrent neural network project that analyses movie-related text and classifies the emotion expressed.",
+        problem: "Understanding the emotional tone of movie reviews or dialogue enables sentiment- and emotion-aware applications. RNNs are well suited to sequential text data.",
+        objective: "Build an RNN-based text classifier that preprocesses movie-related text and predicts the associated emotion.",
+        dataset: "Not publicly documented in a linked repository. Available on request.",
+        technologies: ["Python","Deep Learning","Recurrent Neural Networks (RNN)","NLP","Text Preprocessing"],
+        workflow: [
+          "Text preprocessing (cleaning, normalisation).",
+          "Tokenization and sequence preparation (where implemented).",
+          "RNN model development.",
+          "Model training on labelled text data.",
+          "Emotion classification and evaluation."
+        ],
+        approach: "Supervised deep learning with a Recurrent Neural Network for sequence / text classification.",
+        results: "Specific NLP techniques, architecture and performance metrics are not publicly documented. Available on request.",
+        learnings: "Handling sequential text data, building an RNN, and evaluating a text classifier."
+      }
+    },
+    {
+      id: "netflix-eda",
+      thumb: "netflix",
+      title: "Netflix Movies & TV Shows Analysis",
+      category: "Data Analytics | Exploratory Data Analysis",
+      short: "An exploratory data analysis project on the Netflix Movies and TV Shows dataset — cleaning the raw data and surfacing content trends across type, country, rating, genre and release year.",
+      tags: ["Python","Pandas","NumPy","EDA","Data Cleaning","Jupyter"],
+      repo: "https://github.com/Sonasunils/NETFLIX-MOVIES-AND-TV-SHOWS-DATA-ANALYSIS-",
+      details: {
+        overview: "An exploratory data analysis (EDA) project on the Netflix Movies and TV Shows dataset. The project cleans the raw dataset and surfaces content trends, distributions and patterns across multiple dimensions.",
+        problem: "A large, messy catalog dataset needs cleaning and structured exploration before any meaningful trends can be extracted.",
+        objective: "Clean the Netflix dataset and perform EDA to identify content distribution, country-wise trends, rating patterns, genre popularity and release-year trends.",
+        dataset: "Netflix Movies and TV Shows dataset (sourced from Kaggle). Raw file: netflix_titles.csv; cleaned output: netflix_cleaned.csv. The repository also includes an analysis report (NETFLIX MOVIES AND TV SHOWS DATA ANALYSIS REPORT.docx).",
+        technologies: ["Python","Pandas","NumPy","Jupyter Notebook"],
+        workflow: [
+          "Load the dataset with Pandas.",
+          "Identify and handle missing values.",
+          "Remove duplicate records.",
+          "Fill missing values in Director, Cast, Country and Rating columns.",
+          "Convert date_added to datetime format and strip whitespace.",
+          "Rename listed_in to genre and save the cleaned dataset (netflix_cleaned.csv).",
+          "Perform EDA across content type, country, release year, rating and genre."
+        ],
+        approach: "Tabular EDA with Pandas and NumPy — cleaning, transformation and aggregation to extract summary statistics and trends.",
+        results: "Key findings documented in the README: 6,128 Movies vs 2,676 TV Shows (movies ≈ 70% of the catalog); the United States leads with 3,646 titles; 2018 was the peak release year with 1,147 titles; TV-MA is the most common rating (3,211 occurrences); 'Dramas, International Movies' is the top genre (362 titles); 748 unique country entries (including multi-country combinations). No visualization libraries are referenced in the README; findings are presented in tabular form.",
+        learnings: "End-to-end data cleaning, handling missing values, and structured EDA to extract business-relevant insights from a real catalog dataset."
+      }
+    },
+    {
+      id: "smartphone",
+      thumb: "smartphone",
+      title: "Smartphone Usage & Addiction Analysis",
+      category: "Data Analytics | Python | EDA",
+      short: "A data analysis project exploring smartphone usage patterns and addiction-related trends through cleaning, exploration, statistical analysis and visualisation.",
+      tags: ["Python","Jupyter","Data Analysis","Visualisation","EDA"],
+      repo: "https://github.com/Sonasunils/SMARTPHONE-USAGE-AND-ADDICTION-ANALYSIS",
+      note: "The repository has no README; analysis steps and findings live inside the notebook (mobileaddictionproject.ipynb).",
+      details: {
+        overview: "A data analysis project exploring smartphone usage patterns and addiction-related trends through cleaning, exploration and visualisation.",
+        problem: "Understanding how usage patterns relate to addiction signals can inform healthier usage habits and further research.",
+        objective: "Explore the smartphone usage dataset, clean it, analyse usage patterns, and visualise addiction-related trends.",
+        dataset: "Smartphone Usage and Addiction Analysis dataset — approximately 7,500 rows (filename: Smartphone_Usage_And_Addiction_Analysis_7500_Rows.csv).",
+        technologies: ["Python","Jupyter Notebook","Data Analysis & Visualisation"],
+        workflow: [
+          "Data exploration and understanding of the dataset.",
+          "Data cleaning and preparation.",
+          "Statistical analysis where implemented.",
+          "Data visualisation of usage and addiction patterns.",
+          "Identification of usage patterns and trends."
+        ],
+        approach: "Exploratory data analysis in a Jupyter notebook — cleaning, statistical exploration and visualisation.",
+        results: "Detailed findings are documented inside the notebook (mobileaddictionproject.ipynb); the repository has no README and specific results were not summarised on the repository page at the time of inspection.",
+        learnings: "Exploratory data analysis, pattern identification, and communicating findings through visualisation."
+      }
+    },
+    {
+      id: "aiml-repo",
+      thumb: "aiml",
+      title: "AI & Machine Learning Learning Repository",
+      category: "Machine Learning | Deep Learning | Data Science",
+      short: "A structured, self-directed learning repository (77 commits) covering Python → data science → computer vision → analytics → machine learning → deep learning, with practical notebooks and mini-projects in each area.",
+      tags: ["Python","NumPy","Pandas","Matplotlib","Seaborn","OpenCV","scikit-learn","Power BI","MySQL"],
+      repo: "https://github.com/Sonasunils/Artificial-intelligence-and-machine-learning",
+      note: "This is a learning repository. Deep learning (TensorFlow/Keras, PyTorch) is listed as planned/future in the README; it is not presented as completed production work.",
+      details: {
+        overview: "A structured, self-directed learning repository (77 commits) that documents a progression from Python fundamentals through data science, computer vision, analytics tools, machine learning and deep learning. It contains practical implementations, mini-projects and interview preparation material.",
+        problem: "Building genuine competence in AI/ML requires a structured path from programming foundations to applied projects, with practical implementation at every stage.",
+        objective: "Maintain a single, organised repository that covers the full AI/ML learning roadmap with worked examples and mini-projects in each area.",
+        dataset: "Multiple datasets and practice files across folders (Excel, Power BI, ML, data preparation).",
+        technologies: ["Python","NumPy","Pandas","Matplotlib","Seaborn","OpenCV","scikit-learn","Excel","Power BI","MySQL","Jupyter Notebook","VS Code","Git"],
+        workflow: [
+          "Python Programming — 01.python (fundamentals, OOP, data structures, file handling), python-interview-questions.",
+          "Numerical Computing & Data Manipulation — 02.numpy, 03.pandas.",
+          "Data Visualization — 04.Matplotlib, 05.seaborn.",
+          "Computer Vision — 06.opencv, including a Real-Time Face Detection System, Motion Detection System and Face Recognition Attendance System.",
+          "Data Analytics & BI — 07.excel, 08.power bi, including a Sales Performance Analysis Dashboard.",
+          "Databases & Statistics — 09.mysql, 11.Statistics.",
+          "Machine Learning — 10.Machine learning concept (theory) and 12.machine learning (Linear/Multiple/Logistic Regression, KNN, Decision Tree, Random Forest, SVM, Naive Bayes, K-Means & Hierarchical Clustering; evaluation: confusion matrix, accuracy, precision, recall, F1, ROC-AUC, MAE/MSE/RMSE/R²).",
+          "Deep Learning — 13.Deep leaning (TensorFlow/Keras, PyTorch listed as planned/future).",
+          "Projects — 14.projects, data preparation project (end-to-end data prep workflow)."
+        ],
+        approach: "A folder-per-topic structure following a learning roadmap, with notebooks and scripts implementing each concept practically.",
+        results: "Mini-projects include a Real-Time Face Detection System, Motion Detection System and Face Recognition Attendance System (OpenCV), and a Sales Performance Analysis Dashboard (Power BI). Deep learning topics are listed as planned/future in the README.",
+        learnings: "A comprehensive, structured foundation across programming, data science, computer vision, analytics, statistics and machine learning — with practical mini-projects in each area."
+      }
+    }
+  ];
+
+  /* ============================================================
+     EXPERIENCE DATA
+     ============================================================ */
+  const EXPERIENCE = [
+    {
+      role: "Software Trainer",
+      company: "LBS Skill Centre, Kazhakoottam",
+      period: "Trivandrum, Kerala",
+      points: [
+        "Teaching Python programming and technical concepts.",
+        "Guiding students through practical coding exercises.",
+        "Explaining Data Science and Machine Learning concepts.",
+        "Supporting students with hands-on project development.",
+        "Conducting technical training sessions."
+      ]
+    },
+    {
+      role: "Software Engineer",
+      company: "Hamon Technologies",
+      period: "Software Development",
+      points: [
+        "Professional software development experience working on Python and web-based applications.",
+        "Contributing to development, implementation and maintenance of software features.",
+        "Collaborating within a development team to deliver working software."
+      ],
+      note: "Specific project and technology details are available on request."
+    },
+    {
+      role: "Software Engineer Trainee",
+      company: "Quest Innovative Solutions",
+      period: "Training & Practical Experience",
+      points: [
+        "Software development training and hands-on practical experience.",
+        "Building foundational skills in programming and application development.",
+        "Working on practical exercises and project tasks under guidance."
+      ],
+      note: "Specific project and technology details are available on request."
+    }
+  ];
+
+  /* ============================================================
+     RENDER: SKILLS
+     ============================================================ */
+  function renderSkills() {
+    const grid = document.getElementById("skillsGrid");
+    grid.innerHTML = SKILLS.map(s => `
+      <div class="skill-card reveal">
+        <div class="skill-head">
+          <div class="skill-icon">${ICONS[s.icon]}</div>
+          <h3>${s.title}</h3>
+        </div>
+        <div class="skill-tags">${s.items.map(i => `<span class="tag">${i}</span>`).join("")}</div>
+      </div>`).join("");
+    observeReveals();
+  }
+
+  /* ============================================================
+     RENDER: PROJECTS
+     ============================================================ */
+  function renderProjects() {
+    const grid = document.getElementById("projectsGrid");
+    grid.innerHTML = PROJECTS.map(p => {
+      const repoBtn = p.repo
+        ? `<a href="${p.repo}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${ICONS.github} GitHub</a>`
+        : `<button class="btn btn-outline btn-sm" disabled style="opacity:.5;cursor:not-allowed">No repo</button>`;
+      return `
+      <article class="project-card reveal">
+        <div class="project-thumb">
+          <span class="project-cat">${p.category.split("|")[0].trim()}</span>
+          ${THUMBS[p.thumb]}
+        </div>
+        <div class="project-body">
+          <h3>${p.title}</h3>
+          <p class="project-desc">${p.short}</p>
+          <div class="project-tech">${p.tags.slice(0,6).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="project-actions">
+            <button class="btn btn-primary btn-sm" data-open="${p.id}">View Details</button>
+            ${repoBtn}
           </div>
         </div>
-      </div>
+      </article>`;
+    }).join("");
 
-      <!-- Back-end -->
-      <div class="col-md-4">
-        <div class="card bg-secondary border-0 h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title text-warning">Back-End</h5>
-            <p><i class="bi bi-filetype-py skill-icon"></i> Python</p>
-            <p><i class="bi bi-globe skill-icon"></i> Django</p>
+    grid.querySelectorAll("[data-open]").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.getAttribute("data-open")));
+    });
+    observeReveals();
+  }
+
+  /* ============================================================
+     RENDER: EXPERIENCE
+     ============================================================ */
+  function renderExperience() {
+    const tl = document.getElementById("timeline");
+    tl.innerHTML = EXPERIENCE.map(e => `
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div>
+              <div class="tl-role">${e.role}</div>
+              <div class="tl-company">${e.company}</div>
+            </div>
+            <div class="tl-period">${e.period}</div>
+          </div>
+          <ul class="tl-list">${e.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          ${e.note ? `<p class="tl-note">${e.note}</p>` : ""}
+        </div>
+      </div>`).join("");
+    observeReveals();
+  }
+
+  /* ============================================================
+     RENDER: EDUCATION
+     ============================================================ */
+  function renderEducation() {
+    document.getElementById("eduWrap").innerHTML = `
+      <div class="edu-card reveal">
+        <div class="edu-main">
+          <div class="edu-icon">${ICONS.cap}</div>
+          <div>
+            <h3>B.Tech — Information Technology</h3>
+            <div class="inst">University College of Engineering, Kariavattom</div>
           </div>
         </div>
-      </div>
+        <div class="edu-meta">
+          <div class="edu-pill"><span class="label">Graduation</span><span class="val">2023</span></div>
+          <div class="edu-pill"><span class="label">CGPA</span><span class="val">6.96</span></div>
+        </div>
+      </div>`;
+    observeReveals();
+  }
 
-      <!-- Database -->
-      <div class="col-md-4">
-        <div class="card bg-secondary border-0 h-100 shadow-sm">
-          <div class="card-body">
-            <h5 class="card-title text-warning">Database</h5>
-            <p><i class="bi bi-database skill-icon"></i> MySQL</p>
+  /* ============================================================
+     RENDER: GITHUB
+     ============================================================ */
+  function renderGitHub() {
+    const repos = [
+      { name: "house_price_prediction_using_ml_flask", url: "https://github.com/Sonasunils/house_price_prediction_using_ml_flask" },
+      { name: "salary_prediction_logistic_regression_flask_ml", url: "https://github.com/Sonasunils/salary_prediction_logistic_regression_flask_ml" },
+      { name: "NETFLIX-MOVIES-AND-TV-SHOWS-DATA-ANALYSIS-", url: "https://github.com/Sonasunils/NETFLIX-MOVIES-AND-TV-SHOWS-DATA-ANALYSIS-" },
+      { name: "SMARTPHONE-USAGE-AND-ADDICTION-ANALYSIS", url: "https://github.com/Sonasunils/SMARTPHONE-USAGE-AND-ADDICTION-ANALYSIS" },
+      { name: "Artificial-intelligence-and-machine-learning", url: "https://github.com/Sonasunils/Artificial-intelligence-and-machine-learning" }
+    ];
+    // Languages are shown as a representative mix based on the inspected repos
+    // (Python / Jupyter Notebooks dominate, plus HTML/CSS for Flask apps).
+    const langs = [
+      { name: "Python", pct: 58, color: "#8b5cf6" },
+      { name: "Jupyter", pct: 26, color: "#3b82f6" },
+      { name: "HTML/CSS", pct: 10, color: "#06b6d4" },
+      { name: "Other", pct: 6, color: "#64748b" }
+    ];
+    document.getElementById("ghWrap").innerHTML = `
+      <div class="gh-card reveal">
+        <div class="gh-head">
+          <div class="gh-avatar">SS</div>
+          <div>
+            <h3>Sona S S</h3>
+            <div class="handle">@Sonasunils</div>
           </div>
         </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="py-5 bg-light">
-  <div class="container">
-    <h2 class="text-center mb-4">Contact Me</h2>
-    <form>
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <label for="name" class="form-label">Full Name</label>
-          <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+        <p class="gh-bio">Full-Stack Developer &amp; AI/ML enthusiast — Python, Django, data science, machine learning and deep learning projects. Based in Trivandrum, India.</p>
+        <div class="gh-stats">
+          <div class="gh-stat"><div class="num grad">73</div><div class="lbl">Repositories</div></div>
+          <div class="gh-stat"><div class="num grad">9</div><div class="lbl">Stars</div></div>
+          <div class="gh-stat"><div class="num grad">77+</div><div class="lbl">Commits</div></div>
         </div>
-        <div class="col-md-6">
-          <label for="email" class="form-label">Email Address</label>
-          <input type="email" class="form-control" id="email" placeholder="your@email.com" required>
+        <a href="${CONFIG.github}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width:100%">${ICONS.github} View GitHub Profile</a>
+        <div class="gh-note">${ICONS.info}<span>Stats shown are from the public profile at the time of inspection. For live contribution graphs and repository statistics, the GitHub API can be configured (see README).</span></div>
+      </div>
+      <div class="gh-visual reveal">
+        <div class="skill-card" style="margin-bottom:14px">
+          <div class="skill-head"><div class="skill-icon">${ICONS.code}</div><h3>Featured Repositories</h3></div>
+          <div class="gh-repo-list">
+            ${repos.map(r => `<a class="gh-repo" href="${r.url}" target="_blank" rel="noopener">${ICONS.github}<span>${r.name}</span><span class="ext">${ICONS.external}</span></a>`).join("")}
+          </div>
         </div>
-      </div>
-      <div class="mb-3">
-        <label for="subject" class="form-label">Subject</label>
-        <input type="text" class="form-control" id="subject" placeholder="Subject" required>
-      </div>
-      <div class="mb-3">
-        <label for="message" class="form-label">Message</label>
-        <textarea class="form-control" id="message" rows="5" placeholder="Write your message here..." required></textarea>
-      </div>
-      <div class="text-center">
-        <button type="submit" class="btn btn-danger px-4">Send Message</button>
-      </div>
-    </form>
-  </div>
-</section>
+        <div class="skill-card">
+          <div class="skill-head"><div class="skill-icon">${ICONS.chart}</div><h3>Language Mix</h3></div>
+          ${langs.map(l => `<div class="gh-lang-row"><span class="name">${l.name}</span><div class="gh-lang-bar"><div class="gh-lang-fill" style="width:${l.pct}%;background:${l.color}"></div></div></div>`).join("")}
+          <div class="gh-note">${ICONS.info}<span>Representative mix based on the inspected repositories; not live API data.</span></div>
+        </div>
+      </div>`;
+    observeReveals();
+  }
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  /* ============================================================
+     RENDER: CONTACT
+     ============================================================ */
+  function renderContact() {
+    const emailConfigured = CONFIG.email && !CONFIG.email.includes("example.com");
+    const liConfigured = CONFIG.linkedin && CONFIG.linkedin.startsWith("http");
+    const resumeExternal = CONFIG.resume && CONFIG.resume.startsWith("http");
+    document.getElementById("contactWrap").innerHTML = `
+      <div class="contact-info reveal">
+        <a class="contact-item" id="emailItem" ${emailConfigured ? `href="mailto:${CONFIG.email}"` : ""}>
+          <div class="ic">${ICONS.mail}</div>
+          <div class="meta"><div class="lbl">Email</div><div class="val">${emailConfigured ? CONFIG.email : "To be configured"}</div></div>
+        </a>
+        <a class="contact-item" id="liItem" ${liConfigured ? `href="${CONFIG.linkedin}" target="_blank" rel="noopener"` : ""}>
+          <div class="ic">${ICONS.linkedin}</div>
+          <div class="meta"><div class="lbl">LinkedIn</div><div class="val">${liConfigured ? "View profile" : "To be configured"}</div></div>
+        </a>
+        <a class="contact-item" href="${CONFIG.github}" target="_blank" rel="noopener">
+          <div class="ic">${ICONS.github}</div>
+          <div class="meta"><div class="lbl">GitHub</div><div class="val">github.com/Sonasunils</div></div>
+        </a>
+        <a class="contact-item" href="${CONFIG.resume}" ${resumeExternal ? 'target="_blank" rel="noopener"' : 'download'}>
+          <div class="ic">${resumeExternal ? ICONS.external : ICONS.download}</div>
+          <div class="meta"><div class="lbl">Resume</div><div class="val">${resumeExternal ? "View resume" : "Download PDF"}</div></div>
+        </a>
+      </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" required placeholder="Your name" /></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required placeholder="you@email.com" /></div>
+        </div>
+        <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" type="text" required placeholder="What's this about?" /></div>
+        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" required placeholder="Tell me about the role or project..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Send Message ${ICONS.external}</button>
+        <div class="form-note">${ICONS.info}<span>This form opens your email client (mailto) addressed to the configured email. Set your real email and a backend/Formspree endpoint in the script to make it send directly — see README.</span></div>
+      </form>`;
+    document.getElementById("contactForm").addEventListener("submit", handleContactSubmit);
+    observeReveals();
+  }
+
+  /* ============================================================
+     MODAL
+     ============================================================ */
+  function openModal(id) {
+    const p = PROJECTS.find(x => x.id === id);
+    if (!p) return;
+    const d = p.details;
+    const overlay = document.getElementById("modalOverlay");
+    overlay.innerHTML = `
+      <div class="modal">
+        <div class="modal-head">
+          <div class="modal-cat">${p.category}</div>
+          <h3 class="modal-title" id="modalTitle">${p.title}</h3>
+          <button class="modal-close" id="modalClose" aria-label="Close">${ICONS.close}</button>
+        </div>
+        <div class="modal-body">
+          <div class="project-thumb" style="border-radius:12px;margin-bottom:18px;max-height:200px">${THUMBS[p.thumb]}</div>
+          <div class="project-tech">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          ${p.note ? `<div class="md-callout">${ICONS.info}<span>${p.note}</span></div>` : ""}
+          ${block("Overview", d.overview)}
+          ${block("Problem Statement", d.problem)}
+          ${block("Objective", d.objective)}
+          ${block("Dataset", d.dataset)}
+          ${listBlock("Workflow &amp; Implementation", d.workflow)}
+          ${block("Model / Analysis Approach", d.approach)}
+          ${block("Results", d.results)}
+          ${block("Challenges &amp; Learnings", d.learnings)}
+          <div class="modal-foot">
+            ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.github} View Repository</a>` : `<span class="btn btn-outline" style="opacity:.6">No public repository</span>`}
+            <button class="btn btn-outline" id="modalClose2">Close</button>
+          </div>
+        </div>
+      </div>`;
+    overlay.classList.add("open");
+    document.body.classList.add("no-scroll");
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalClose2").addEventListener("click", closeModal);
+  }
+  function block(title, text) {
+    return text ? `<div class="md-block"><h4>${title}</h4><p>${text}</p></div>` : "";
+  }
+  function listBlock(title, items) {
+    return items && items.length ? `<div class="md-block"><h4>${title}</h4><ol>${items.map(i => `<li>${i}</li>`).join("")}</ol></div>` : "";
+  }
+  function closeModal() {
+    const overlay = document.getElementById("modalOverlay");
+    overlay.classList.remove("open");
+    overlay.innerHTML = "";
+    document.body.classList.remove("no-scroll");
+  }
+
+  /* ============================================================
+     CONTACT FORM
+     ============================================================ */
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById("cf-name").value.trim();
+    const email = document.getElementById("cf-email").value.trim();
+    const subject = document.getElementById("cf-subject").value.trim();
+    const msg = document.getElementById("cf-msg").value.trim();
+    if (!name || !email || !subject || !msg) {
+      toast("Please fill in all fields before sending.", "info");
+      return;
+    }
+    const configured = CONFIG.email && !CONFIG.email.includes("example.com");
+    if (!configured) {
+      toast("Contact email is not configured yet. Add your email in the script (see README) to enable sending.", "info");
+      return;
+    }
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+    const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    window.location.href = mailto;
+    toast("Opening your email client...", "info");
+    document.getElementById("contactForm").reset();
+  }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  function toast(msg, type) {
+    const wrap = document.getElementById("toastWrap");
+    const el = document.createElement("div");
+    el.className = "toast" + (type === "info" ? " info" : "");
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(8px)"; setTimeout(() => el.remove(), 300); }, 4200);
+  }
+
+  /* ============================================================
+     THEME TOGGLE
+     ============================================================ */
+  function initTheme() {
+    const saved = localStorage.getItem("theme") || "dark";
+    setTheme(saved);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem("theme", t);
+    document.getElementById("iconMoon").style.display = t === "dark" ? "block" : "none";
+    document.getElementById("iconSun").style.display = t === "dark" ? "none" : "block";
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#0a0e1a" : "#f4f7fd");
+  }
+
+  /* ============================================================
+     NAV + SCROLL
+     ============================================================ */
+  function initNav() {
+    const nav = document.getElementById("nav");
+    const links = document.getElementById("navLinks");
+    const toggle = document.getElementById("menuToggle");
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
+    window.addEventListener("scroll", () => {
+      nav.classList.toggle("scrolled", window.scrollY > 20);
+      document.getElementById("toTop").classList.toggle("show", window.scrollY > 600);
+      highlightNav();
+    }, { passive: true });
+    document.getElementById("toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.getElementById("modalOverlay").addEventListener("click", e => { if (e.target.id === "modalOverlay") closeModal(); });
+
+    // LinkedIn buttons: link directly when configured, else show a notice.
+    ["linkedinBtn", "linkedinBtnFooter"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (CONFIG.linkedin.startsWith("http")) {
+        el.href = CONFIG.linkedin; el.target = "_blank"; el.rel = "noopener";
+        if (el.title && el.title.indexOf("to be configured") !== -1) el.title = "LinkedIn profile";
+      } else {
+        el.addEventListener("click", e => { e.preventDefault(); toast("LinkedIn URL not configured yet — add it in the script (see README).", "info"); });
+      }
+    });
+
+    // Resume button: honour CONFIG.resume — a Canva/external link opens in a
+    // new tab; a local PDF path downloads directly. The static href is a PDF
+    // fallback if JS ever fails to run.
+    const rb = document.getElementById("resumeBtn");
+    if (rb && CONFIG.resume) {
+      rb.href = CONFIG.resume;
+      if (CONFIG.resume.startsWith("http")) { rb.target = "_blank"; rb.rel = "noopener"; rb.removeAttribute("download"); }
+    }
+  }
+  function highlightNav() {
+    const sections = document.querySelectorAll("section[id]");
+    const pos = window.scrollY + 120;
+    let cur = "home";
+    sections.forEach(s => { if (pos >= s.offsetTop) cur = s.id; });
+    document.querySelectorAll(".nav-links a").forEach(a => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + cur);
+    });
+  }
+
+  /* ============================================================
+     REVEAL OBSERVER
+     ============================================================ */
+  let io;
+  function observeReveals() {
+    if (!io) {
+      io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }
+    document.querySelectorAll(".reveal:not(.in-view)").forEach(el => io.observe(el));
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  document.getElementById("year").textContent = new Date().getFullYear();
+  initTheme();
+  initNav();
+  renderSkills();
+  renderProjects();
+  renderExperience();
+  renderEducation();
+  renderGitHub();
+  renderContact();
+  observeReveals();
+  highlightNav();
+  </script>
 </body>
 </html>
-
